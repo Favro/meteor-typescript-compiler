@@ -639,8 +639,10 @@ export class MeteorTypescriptCompilerImpl extends BabelCompiler {
     const startTime = Date.now();
     this.clearStats();
 
+    // Starts on a new line, since Meteor leaves its last message's line open to
+    // rewrite it, and what reads these messages looks for one per line.
     if (supportWatchMode)
-       info(`\nStarted compilation ${chalk.dim(`[${target}]`)}\n`);
+      info(`\nStarted compilation ${chalk.dim(`[${target}]`)}`);
 
     const diagnostics = [
       ...program.getConfigFileParsingDiagnostics(),
@@ -727,7 +729,7 @@ export class MeteorTypescriptCompilerImpl extends BabelCompiler {
     );
 
     if (supportWatchMode)
-      info(`Finished compilation ${chalk.dim(`[${target}]`)}\n`);
+      info(`Finished compilation ${chalk.dim(`[${target}]`)}`);
 
     return { diagnostics: combinedDiagnostics };
   }
